@@ -1,6 +1,6 @@
-# =========================
+# =================================
 # Step 0: Libraries
-# =========================
+# =================================
 library(dplyr)
 library(tidyr)
 library(lubridate)
@@ -10,12 +10,12 @@ library(doParallel)
 library(openxlsx)
 library(tibble)
 
-# =========================
+# =================================
 # Step 1: Load and preprocess
-# =========================
+# =================================
 df_raw <- read_csv("brisbane_water_quality.csv")
 
-# Column names (as in your file)
+# Column names (Important Variable)
 col_timestamp      <- "Timestamp"
 col_record_number  <- "Record number"
 col_pH             <- "pH"
