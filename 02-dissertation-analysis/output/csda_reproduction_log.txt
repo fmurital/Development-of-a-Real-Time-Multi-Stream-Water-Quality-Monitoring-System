@@ -1,0 +1,309 @@
+
+
+==============================================================================
+PART 0.  Environment
+==============================================================================
+R version   : R version 4.3.3 (2024-02-29) 
+csbewma     : 1.2.0 
+run date    : 2026-11-15 23:38:24 UTC 
+
+
+==============================================================================
+PART 1.  Data integrity
+==============================================================================
+raw export        : 30894 rows x 20 columns
+quality-flag cols : 8 
+measurement cols  : 10 (excluding Timestamp and Record number)
+duplicate record numbers : 0 
+duplicate timestamps     : 280 
+record numbers form a complete increasing sequence : TRUE 
+timestamp range  : 2023-08-04 23:00:00 to 2024-06-27 09:00:00 
+span (days)      : 327.42 
+
+modal sampling intervals (minutes):
+gaps
+   10    30     0   -30 
+24781  5829   276     2 
+first 10-minute interval occurs at : 2023-12-04 09:20:00 
+
+missingness in the raw export (%):
+                     Timestamp                  Record number            Average Water Speed        Average Water Direction 
+                         0.000                          0.000                          0.065                          0.003 
+                   Chlorophyll                    Temperature               Dissolved Oxygen Dissolved Oxygen (%Saturation) 
+                         1.894                         16.715                         13.919                         18.609 
+                            pH                       Salinity           Specific Conductance                      Turbidity 
+                         3.509                         12.812                          4.425                          6.474 
+
+checkpoint vs raw at observed positions (all differences must be 0):
+  Average Water Speed              n_observed= 30874  max_abs_diff=0
+  Average Water Direction          n_observed= 30893  max_abs_diff=0
+  Chlorophyll                      n_observed= 30309  max_abs_diff=0
+  Temperature                      n_observed= 25730  max_abs_diff=0
+  Dissolved Oxygen                 n_observed= 26594  max_abs_diff=0
+  Dissolved Oxygen (%Saturation)   n_observed= 25145  max_abs_diff=0
+  pH                               n_observed= 29810  max_abs_diff=0
+  Salinity                         n_observed= 26936  max_abs_diff=0
+  Specific Conductance             n_observed= 29527  max_abs_diff=0
+  Turbidity                        n_observed= 28894  max_abs_diff=0
+
+
+==============================================================================
+PART 2.  Correlation screen and stream selection
+==============================================================================
+correlation matrix, completed data, n = 30894 
+                               Dissolved Oxygen (%Saturation) Average Water Direction Average Water Speed Dissolved Oxygen Chlorophyll
+Dissolved Oxygen (%Saturation)                          1.000                  -0.049              -0.127            0.689       0.398
+Average Water Direction                                -0.049                   1.000               0.028           -0.007       0.000
+Average Water Speed                                    -0.127                   0.028               1.000           -0.085      -0.035
+Dissolved Oxygen                                        0.689                  -0.007              -0.085            1.000       0.313
+Chlorophyll                                             0.398                   0.000              -0.035            0.313       1.000
+Temperature                                             0.278                  -0.041               0.004           -0.428       0.209
+Turbidity                                              -0.050                   0.014               0.104            0.104       0.082
+Salinity                                                0.020                  -0.010              -0.114           -0.246      -0.300
+pH                                                      0.011                   0.021               0.044            0.487      -0.006
+Specific Conductance                                   -0.005                  -0.022              -0.119           -0.285      -0.338
+                               Temperature Turbidity Salinity     pH Specific Conductance
+Dissolved Oxygen (%Saturation)       0.278    -0.050    0.020  0.011               -0.005
+Average Water Direction             -0.041     0.014   -0.010  0.021               -0.022
+Average Water Speed                  0.004     0.104   -0.114  0.044               -0.119
+Dissolved Oxygen                    -0.428     0.104   -0.246  0.487               -0.285
+Chlorophyll                          0.209     0.082   -0.300 -0.006               -0.338
+Temperature                          1.000    -0.132    0.036 -0.640                0.033
+Turbidity                           -0.132     1.000   -0.251  0.198               -0.244
+Salinity                             0.036    -0.251    1.000 -0.198                0.919
+pH                                  -0.640     0.198   -0.198  1.000               -0.139
+Specific Conductance                 0.033    -0.244    0.919 -0.139                1.000
+
+retained streams:
+                                   pH Dissolved Oxygen (%Saturation) Turbidity Salinity Average Water Speed Average Water Direction
+pH                              1.000                          0.011     0.198   -0.198               0.044                   0.021
+Dissolved Oxygen (%Saturation)  0.011                          1.000    -0.050    0.020              -0.127                  -0.049
+Turbidity                       0.198                         -0.050     1.000   -0.251               0.104                   0.014
+Salinity                       -0.198                          0.020    -0.251    1.000              -0.114                  -0.010
+Average Water Speed             0.044                         -0.127     0.104   -0.114               1.000                   0.028
+Average Water Direction         0.021                         -0.049     0.014   -0.010               0.028                   1.000
+largest absolute off-diagonal correlation among retained streams : 0.251 
+excluded pairs that drove the exclusions:
+  DO% vs DO concentration : 0.689 
+  pH vs Temperature       : -0.64 
+  Salinity vs Spec. Cond. : 0.919 
+
+
+==============================================================================
+PART 3.  Phase I / Phase II design
+==============================================================================
+Phase I  n = 9947  range 2023-08-04 23:00:00 to 2023-12-31 23:50:00 
+Phase II n = 20947  range 2024-01-01 to 2024-06-27 09:00:00 
+
+Phase I five-number summary (Table 3):
+                                 Min    Q1 Median     Q3    Max
+pH                              7.87  7.97   8.01   8.07   8.19
+Dissolved Oxygen (%Saturation) 51.84 93.22  96.17 102.29 125.12
+Turbidity                       0.34  1.39   2.04   3.00   8.77
+Salinity                       27.25 35.22  35.54  35.76  36.00
+Average Water Speed             0.00  4.65   9.34  21.04  89.91
+Average Water Direction         0.00 85.24 170.45 263.21 359.99
+
+Phase I 1st/99th percentile operating bands:
+                                    1%      99%
+pH                              7.9070   8.1730
+Dissolved Oxygen (%Saturation) 86.9740 112.8519
+Turbidity                       0.5439   7.1130
+Salinity                       31.5919  35.9810
+Average Water Speed             0.7500  57.0530
+Average Water Direction         3.9459 355.5909
+
+p0 (Phase I exceedance rate per stream):
+                            pH Dissolved Oxygen (%Saturation)                      Turbidity                       Salinity 
+                       0.01759                        0.02011                        0.01991                        0.01970 
+           Average Water Speed        Average Water Direction 
+                       0.01980                        0.02011 
+mean p0 = 0.019537    sum p0 = 0.117221 
+Phase II binary matrix: 6 streams x 20947 time points
+
+
+==============================================================================
+PART 4.  Simulation study with known shifts
+==============================================================================
+design: k = 10 streams, n = 200 time points, streams 1, 2, 3 shifted; lambda = 0.2 , L = 1.4 
+
+-- illustrative run, p1 = 0.58 (delta = 0.08), seed 2026 --
+   signal time T_sig = 3 
+   flagged at the signal time (BH): none 
+
+-- illustrative run, p1 = 0.65 (delta = 0.15), seed 2026 --
+   signal time T_sig = 4 
+   flagged at the signal time (BH): none 
+
+minimum attainable one-sided p-value at p0 = 0.5:
+   T_sig = 3 :  p_min = 0.12500  -> attribution impossible for any method
+   T_sig = 4 :  p_min = 0.06250  -> attribution impossible for any method
+   T_sig = 5 :  p_min = 0.03125  
+   T_sig = 6 :  p_min = 0.01562  
+   T_sig = 7 :  p_min = 0.00781  
+
+-- replicated study, p1 = 0.58 (delta = 0.08), 2000 replications --
+   replications that signalled within 200 points: 92.4% 
+   signal time (signalling runs only): median 18  mean 39.15  5th-95th pct 1-148.65 
+   replications flagging at least one stream at the signal time: 14.1% 
+   full history, raw         sensitivity 0.698   mean false positives 0.287   all three found 34.2%
+   full history, bonferroni  sensitivity 0.365   mean false positives 0.028   all three found 5.5%
+   full history, holm        sensitivity 0.365   mean false positives 0.028   all three found 5.5%
+   full history, BH          sensitivity 0.461   mean false positives 0.085   all three found 15.4%
+
+-- replicated study, p1 = 0.65 (delta = 0.15), 2000 replications --
+   replications that signalled within 200 points: 100.0% 
+   signal time (signalling runs only): median 13  mean 23.86  5th-95th pct 1-83 
+   replications flagging at least one stream at the signal time: 25.7% 
+   full history, raw         sensitivity 0.996   mean false positives 0.287   all three found 98.7%
+   full history, bonferroni  sensitivity 0.956   mean false positives 0.028   all three found 87.5%
+   full history, holm        sensitivity 0.957   mean false positives 0.043   all three found 87.6%
+   full history, BH          sensitivity 0.985   mean false positives 0.111   all three found 95.5%
+
+Table 4 (simulation operating characteristics) written.
+
+
+==============================================================================
+PART 5.  In-control behaviour at the application configuration
+==============================================================================
+configuration: k = 6, p0 = Phase I vector, lambda = 0.175, L = 1.375, 2000 replications,
+               runs censored at t_max = 1000
+median in-control run length      : 82 
+P(signal within first 18 points)  : 0.322 
+P(signal within first 30 points)  : 0.361 
+proportion censored at t_max      : 0.212 
+side of the crossing:
+
+lower  none upper 
+0.353 0.212 0.434 
+
+P(zero exceedances in 18 points across all six streams, independence) = 0.1187 
+
+
+==============================================================================
+PART 6.  Monitoring results
+==============================================================================
+ lambda     L ARL0_target T_sig  side n_flagged_at_signal
+  0.175 1.375         370    18 lower                   0
+  0.200 1.400         370    19 lower                   0
+  0.350 1.500         370    20 lower                   0
+  0.400 1.525         370    21 lower                   0
+  0.550 1.575         370    22 lower                   0
+  0.650 1.625         370    23 lower                   0
+  0.725 1.650         370    23 lower                   0
+  0.800 1.675         370    24 lower                   0
+  0.900 1.700         370    25 lower                   0
+  0.150 1.525         500    22 lower                   0
+  0.200 1.575         500    23 lower                   0
+  0.300 1.650         500    24 lower                   0
+  0.450 1.725         500    26 lower                   0
+  0.525 1.750         500    26 lower                   0
+  0.650 1.800         500    28 lower                   0
+  0.700 1.800         500    28 lower                   0
+  0.850 1.875         500    30 lower                   0
+  0.925 1.875         500    30 lower                   0
+
+signal-time range: 18 to 30 
+
+headline pair lambda = 0.175, L = 1.375 -> T_sig = 18 
+r_t at the signal : -1.2291    LCL : -1.2195    UCL : 1.2195 
+exceedances observed per stream in the first 18 points:
+       pH    DO_Sat Turbidity  Salinity     Speed Direction 
+        0         0         0         0         0         0 
+total observed : 0    expected under the null : 2.11 
+expected per stream : 0.317, 0.362, 0.358, 0.355, 0.356, 0.362 
+mean expected per stream : 0.352 
+first exceedance anywhere in Phase II occurs at t = 35 
+exceedances needed in 18 points to reach p <= 0.05 at p0 = 0.0195 : 2 
+
+
+==============================================================================
+PART 7.  Post hoc identification
+==============================================================================
+at the signal time, T_sig = 18 :
+  stream successes proportion p_value adjusted_p_value flagged
+1      1         0          0       1                1   FALSE
+2      2         0          0       1                1   FALSE
+3      3         0          0       1                1   FALSE
+4      4         0          0       1                1   FALSE
+5      5         0          0       1                1   FALSE
+6      6         0          0       1                1   FALSE
+
+-- full Phase II history, method = raw --
+  stream successes proportion    p_value adjusted_p_value flagged
+1      1      4055 0.19358381 0.00000000       0.00000000    TRUE
+2      2      2987 0.14259799 0.00000000       0.00000000    TRUE
+3      3      2321 0.11080346 0.00000000       0.00000000    TRUE
+4      4     18843 0.89955602 0.00000000       0.00000000    TRUE
+5      6       458 0.02186471 0.03822503       0.03822503    TRUE
+6      5       349 0.01666110 0.99963042       0.99963042   FALSE
+
+-- full Phase II history, method = bonferroni --
+  stream successes proportion    p_value adjusted_p_value flagged
+1      1      4055 0.19358381 0.00000000        0.0000000    TRUE
+2      2      2987 0.14259799 0.00000000        0.0000000    TRUE
+3      3      2321 0.11080346 0.00000000        0.0000000    TRUE
+4      4     18843 0.89955602 0.00000000        0.0000000    TRUE
+5      6       458 0.02186471 0.03822503        0.2293502   FALSE
+6      5       349 0.01666110 0.99963042        1.0000000   FALSE
+
+-- full Phase II history, method = holm --
+  stream successes proportion    p_value adjusted_p_value flagged
+1      1      4055 0.19358381 0.00000000       0.00000000    TRUE
+2      2      2987 0.14259799 0.00000000       0.00000000    TRUE
+3      3      2321 0.11080346 0.00000000       0.00000000    TRUE
+4      4     18843 0.89955602 0.00000000       0.00000000    TRUE
+5      6       458 0.02186471 0.03822503       0.07645005   FALSE
+6      5       349 0.01666110 0.99963042       0.99963042   FALSE
+
+-- full Phase II history, method = BH --
+  stream successes proportion    p_value adjusted_p_value flagged
+1      1      4055 0.19358381 0.00000000       0.00000000    TRUE
+2      2      2987 0.14259799 0.00000000       0.00000000    TRUE
+3      3      2321 0.11080346 0.00000000       0.00000000    TRUE
+4      4     18843 0.89955602 0.00000000       0.00000000    TRUE
+5      6       458 0.02186471 0.03822503       0.04587003    TRUE
+6      5       349 0.01666110 0.99963042       0.99963042   FALSE
+
+Table 6:
+    stream      p0 proportion     raw bonferroni    holm      BH flagged_BH
+        pH 0.01759    0.19358 0.00000     0.0000 0.00000 0.00000       TRUE
+    DO_Sat 0.02011    0.14260 0.00000     0.0000 0.00000 0.00000       TRUE
+ Turbidity 0.01991    0.11080 0.00000     0.0000 0.00000 0.00000       TRUE
+  Salinity 0.01970    0.89956 0.00000     0.0000 0.00000 0.00000       TRUE
+     Speed 0.01980    0.01666 0.99960     1.0000 0.99960 0.99960      FALSE
+ Direction 0.02011    0.02186 0.03823     0.2294 0.07645 0.04587       TRUE
+
+conservative pair lambda = 0.9, L = 1.7 -> T_sig = 25 ; full-history post hoc is unchanged by construction
+
+
+==============================================================================
+PART 8.  Session information
+==============================================================================
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] csbewma_1.2.0   ggplot2_3.4.4   lubridate_1.9.3 readr_2.1.5     tidyr_1.3.1     dplyr_1.1.4    
+
+loaded via a namespace (and not attached):
+ [1] bit_4.0.5         gtable_0.3.4      compiler_4.3.3    crayon_1.5.2      tidyselect_1.2.0  parallel_4.3.3    textshaping_0.3.7
+ [8] systemfonts_1.0.5 scales_1.3.0      R6_2.5.1          labeling_0.4.3    generics_0.1.3    tibble_3.2.1      munsell_0.5.0    
+[15] pillar_1.9.0      tzdb_0.4.0        rlang_1.1.3       utf8_1.2.4        bit64_4.0.5       timechange_0.3.0  cli_3.6.2        
+[22] withr_2.5.0       magrittr_2.0.3    grid_4.3.3        vroom_1.6.5       hms_1.1.3         lifecycle_1.0.4   vctrs_0.6.5      
+[29] glue_1.7.0        farver_2.1.1      ragg_1.2.7        fansi_1.0.5       colorspace_2.1-0  purrr_1.0.2       tools_4.3.3      
+[36] pkgconfig_2.0.3  

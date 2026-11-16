@@ -1,0 +1,7 @@
+"","pH","Dissolved Oxygen (%Saturation)","Turbidity","Salinity","Average Water Speed","Average Water Direction"
+"pH",1,0.0114,0.1983,-0.1981,0.0442,0.0207
+"Dissolved Oxygen (%Saturation)",0.0114,1,-0.0495,0.0204,-0.1271,-0.0493
+"Turbidity",0.1983,-0.0495,1,-0.2512,0.1039,0.0144
+"Salinity",-0.1981,0.0204,-0.2512,1,-0.1142,-0.0102
+"Average Water Speed",0.0442,-0.1271,0.1039,-0.1142,1,0.0275
+"Average Water Direction",0.0207,-0.0493,0.0144,-0.0102,0.0275,1

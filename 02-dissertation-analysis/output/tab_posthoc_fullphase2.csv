@@ -1,0 +1,7 @@
+"stream","p0","proportion","raw","bonferroni","holm","BH","flagged_BH"
+"pH",0.01759,0.19358,0,0,0,0,TRUE
+"DO_Sat",0.02011,0.1426,0,0,0,0,TRUE
+"Turbidity",0.01991,0.1108,0,0,0,0,TRUE
+"Salinity",0.0197,0.89956,0,0,0,0,TRUE
+"Speed",0.0198,0.01666,0.9996,1,0.9996,0.9996,FALSE
+"Direction",0.02011,0.02186,0.03823,0.2294,0.07645,0.04587,TRUE
