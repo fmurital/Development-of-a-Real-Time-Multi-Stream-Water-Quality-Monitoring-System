@@ -1,60 +1,29 @@
 # Real-Time Multi-Stream Water Quality Monitoring
 
-Monitoring water quality from a continuously logging buoy in the Brisbane River, Australia,
-using the CSB-EWMA control chart for multiple binary streams.
+CSB-EWMA monitoring of six selected water-quality variables in Brisbane River buoy data (30,894 source records, August 2023–June 2024). This repository preserves the successive application workflows without conflating their binary definitions.
 
-The data are 30,894 records from 4 August 2023 to 27 June 2024, covering pH, dissolved oxygen,
-turbidity, salinity, specific conductance, temperature, chlorophyll, and water speed and direction.
-
-## Repository layout
-
-```
-01-initial-analysis/        first version of the work, used for the JSM and FTC 2026 posters
-02-dissertation-analysis/   revised version supporting the dissertation
-```
-
-### 01-initial-analysis
-
-The original scripts, kept for reference.
-
-| File | Description |
+| Stage | Content |
 |---|---|
-| `water_quality_monitoring.R` | first end-to-end monitoring script |
-| `data_cleaning_and_imputation.R` | first cleaning and imputation pipeline |
-| `csb_ewma_detection_summary.csv` | detection summary produced by that script |
-| `CSB_EWMA_derivation.pdf` | derivation notes |
+| [01-initial-analysis](01-initial-analysis/) | Initial poster-era analysis |
+| [02-percentile-band-analysis](02-percentile-band-analysis/) | Index to the November 2026 workflow, scripts, data and saved results |
+| [03-median-based-dissertation-analysis](03-median-based-dissertation-analysis/) | December median-based workflow: source and output recovery status |
+| [04-posthoc-methodology](04-posthoc-methodology/) | December tail-extension script and link to original SEBT study |
 
-### 02-dissertation-analysis
+The original [02-dissertation-analysis](02-dissertation-analysis/) directory remains at its existing path so that data and output links, working directories and historical references continue to work. It implements the **November percentile-band workflow**, not the later median-based analysis.
 
-Revised version supporting *CSB-EWMA: An Adaptive Control Chart for Binary Monitoring*
-(Chapter 6). The dissolved oxygen saturation step now uses the full Garcia-Gordon (1992)
-equation including salinity, which changes the in-control rate for that stream and the
-signal times reported in the chapter.
+## November workflow
 
-| File | Description |
-|---|---|
-| `csda_reproduction.R` | full analysis: data checks, stream selection, Phase I/II split, simulation study, monitoring, post hoc identification |
-| `chapter6_from_clean_data.R` | shorter script covering the Chapter 6 tables only |
-| `data/brisbane_water_quality.csv` | raw sensor export |
-| `data/df_imp_checkpoint.csv` | cleaned and imputed data used by both scripts |
-| `output/` | tables, figures and the console log from the last run |
+Phase I 1st/99th percentile bands define a binary indicator for observations outside the bands. The revised dissolved oxygen saturation computation uses the full Garcia–Gordon (1992) equation with salinity. See the [archived output](02-dissertation-analysis/output/) and the [reproduction script](02-dissertation-analysis/csda_reproduction.R).
 
-## Running it
-
-Requires R 4.3 or later and the `csbewma` package, version 1.2.0 or later.
-
+Requires R 4.3+, csbewma 1.2.0+, dplyr, tidyr, readr, lubridate, ggplot2. From repository root:
 ```r
-install.packages(c("csbewma", "dplyr", "tidyr", "readr", "lubridate", "ggplot2"))
-
-setwd("02-dissertation-analysis")   # then the data path below resolves
+setwd("02-dissertation-analysis")
 source("csda_reproduction.R")
 ```
+This runs the existing workflow, including simulations, and writes results to its working directory. The historical saved outputs are available without rerunning it.
 
-The script reads the two files in `data/`, writes its tables and figures to the working
-directory, and saves the full console output to `csda_reproduction_log.txt`. It takes a few
-minutes, mostly in the 2,000-replication simulation study.
+## December workflow
 
-## Package
+The later dissertation describes median-based binary indicators and two-sided attribution. This is a distinct analysis. The corresponding final source and saved output files have not yet been located in the repository; the November results must not be used as a reproduction of this version.
 
-`csbewma` on CRAN: https://cran.r-project.org/package=csbewma
-Source: https://github.com/fmurital/csbewma_R_package
+Related: [csbewma package](https://github.com/fmurital/csbewma_R_package), [SEBT post-hoc study](https://github.com/fmurital/Sequential-Exact-Binomial-Tests-SEBT-), [ARL robustness](https://github.com/fmurital/CSB-EWMA-ARL-Robustness-Testing).
